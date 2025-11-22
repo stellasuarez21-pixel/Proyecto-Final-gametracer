@@ -1,0 +1,310 @@
+
+
+:root {
+  --gf-gap: 16px;
+  --gf-gap-lg: 24px;
+  --gf-radius: 12px;
+  --gf-radius-sm: 10px;
+
+  --gf-bg: var(--color-surface, #13131a);
+  --gf-bg-soft: color-mix(in oklab, var(--color-surface, #13131a) 90%, black 10%);
+  --gf-border: var(--color-border, #1e1e28);
+  --gf-text: var(--color-text, #ededf5);
+  --gf-text-dim: var(--color-text-dim, #a9a9c1);
+
+  --gf-magenta: var(--color-accent-1, #ff1b6b);
+  --gf-cyan: var(--color-accent-2, #00e5ff);
+  --gf-focus: var(--color-focus, #00e5ff);
+  --gf-error: var(--color-error, #ff4d4f);
+
+  --gf-shadow: 0 10px 30px rgba(0, 229, 255, 0.06), 0 2px 10px rgba(255, 27, 107, 0.06);
+
+  --t-fast: 180ms cubic-bezier(0.18, 0.8, 0.2, 1);
+  --t-med: 240ms cubic-bezier(0.18, 0.8, 0.2, 1);
+}
+
+/* Contenedor principal del formulario */
+.game-form {
+  background: var(--gf-bg);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  box-shadow: var(--gf-shadow);
+  padding: calc(var(--gf-gap-lg) - 6px) var(--gf-gap-lg);
+  display: grid;
+  gap: var(--gf-gap);
+}
+
+/* Header del formulario */
+.game-form__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gf-gap);
+}
+
+.game-form__title {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 26px);
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, var(--gf-magenta), var(--gf-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Grid de contenido: campos + previsualización */
+.game-form__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--gf-gap-lg);
+}
+
+.game-form__fields {
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: var(--gf-gap);
+}
+
+.game-form__preview {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+/* Fila de 2 columnas (ej. género/plataforma, año/dev) */
+.gf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gf-gap);
+}
+
+/* Field genérico */
+.gf-field {
+  display: grid;
+  gap: 6px;
+}
+
+.gf-label {
+  color: var(--gf-text-dim);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+/* Controles de formulario */
+.gf-input,
+.gf-select,
+.gf-textarea {
+  width: 100%;
+  color: var(--gf-text);
+  background: color-mix(in oklab, var(--gf-bg) 90%, black 10%);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-sm);
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+}
+
+.gf-input:hover,
+.gf-select:hover,
+.gf-textarea:hover {
+  background: color-mix(in oklab, var(--gf-bg) 86%, black 14%);
+}
+
+.gf-input:focus-visible,
+.gf-select:focus-visible,
+.gf-textarea:focus-visible {
+  border-color: color-mix(in oklab, var(--gf-cyan) 70%, white 10%);
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--gf-cyan) 35%, white 10%),
+    0 0 16px rgba(0, 229, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Select */
+.gf-select {
+  appearance: none;
+  background-image:
+    linear-gradient(90deg, var(--gf-magenta), var(--gf-cyan));
+  background-size: 0 2px; /* truco para que no pinte de fondo */
+  background-repeat: no-repeat;
+}
+
+/* Textarea */
+.gf-textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+/* Mensajes de ayuda y error */
+.gf-help {
+  color: var(--gf-text-dim);
+  font-size: 12px;
+}
+
+.gf-error {
+  color: var(--gf-error);
+  font-size: 13px;
+  text-shadow: 0 0 6px rgba(255, 77, 79, 0.2);
+}
+
+/* Toggle "Completado" */
+.gf-field--toggle {
+  margin-top: 6px;
+}
+
+.gf-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gf-border);
+  background: color-mix(in oklab, var(--gf-bg) 86%, black 14%);
+  color: var(--gf-text);
+  cursor: pointer;
+  transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.gf-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.gf-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--gf-cyan) 40%, white 10%), 0 0 16px rgba(0, 229, 255, 0.16);
+}
+
+.gf-toggle.is-on {
+  border-color: transparent;
+  background-image: linear-gradient(135deg, var(--gf-magenta), var(--gf-cyan));
+  color: #0b0b0f;
+  box-shadow: 0 8px 24px rgba(0, 229, 255, 0.18), 0 2px 10px rgba(255, 27, 107, 0.18);
+}
+
+.gf-toggle.is-off {
+  opacity: 0.9;
+}
+
+/* Previsualización de portada */
+.gf-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--gf-radius);
+  border: 1px solid var(--gf-border);
+  background: var(--gf-bg-soft);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+.gf-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05) contrast(1.02);
+  transition: transform var(--t-med);
+}
+
+.gf-cover img:hover {
+  transform: scale(1.02);
+}
+
+/* placeholder cuando no hay imagen */
+.gf-cover__placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--gf-text-dim);
+  background:
+    radial-gradient(500px 250px at 70% -20%, rgba(255, 27, 107, 0.08), transparent 60%),
+    radial-gradient(400px 200px at -20% 30%, rgba(0, 229, 255, 0.08), transparent 60%),
+    var(--gf-bg-soft);
+  font-size: 14px;
+}
+
+/* Error sobre la portada */
+.gf-cover__error {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--gf-error) 22%, black 78%);
+  border: 1px solid color-mix(in oklab, var(--gf-error) 60%, black 40%);
+  box-shadow: 0 6px 18px rgba(255, 77, 79, 0.24);
+}
+
+/* Botones genéricos (primario/ghost) para reutilizar en acciones/cabecera */
+.gf-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--gf-magenta), var(--gf-cyan));
+  color: #0b0b0f;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast), filter var(--t-fast);
+}
+
+.gf-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(0, 229, 255, 0.2), 0 4px 12px rgba(255, 27, 107, 0.18);
+}
+
+.gf-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--gf-cyan) 40%, white 10%), 0 0 16px rgba(0, 229, 255, 0.16);
+}
+
+.gf-btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.gf-btn--ghost {
+  background: transparent;
+  color: var(--gf-text);
+  border: 1px solid var(--gf-border);
+}
+.gf-btn--ghost:hover {
+  border-color: color-mix(in oklab, var(--gf-cyan) 60%, white 10%);
+  box-shadow: 0 8px 20px rgba(0, 229, 255, 0.14);
+}
+
+/* Acciones (si agregas un pie de formulario) */
+.game-form__actions {
+  display: flex;
+  gap: var(--gf-gap);
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255,255,255,0.06);
+}
+
+/* Responsividad */
+@media (max-width: 980px) {
+  .game-form__grid {
+    grid-template-columns: 1fr;
+  }
+  .gf-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .gf-input,
+  .gf-select,
+  .gf-textarea,
+  .gf-toggle,
+  .gf-btn,
+  .gf-cover img {
+    transition: none;
+  }
+}

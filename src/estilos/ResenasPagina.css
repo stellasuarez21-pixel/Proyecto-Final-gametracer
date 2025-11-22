@@ -1,0 +1,139 @@
+/* src/styles/ReviewsPage.css */
+/* Estilos de la página de Reseñas:
+   - Encabezado con KPIs resumidos
+   - Barra de filtro simple por juego
+   - Panel del formulario y lista
+*/
+
+:root {
+  --rvw-gap: 16px;
+  --rvw-gap-lg: 20px;
+
+  --rvw-bg: var(--color-surface, #13131a);
+  --rvw-border: var(--color-border, #1e1e28);
+  --rvw-text: var(--color-text, #ededf5);
+  --rvw-dim: var(--color-text-dim, #a9a9c1);
+
+  --rvw-magenta: var(--color-accent-1, #ff1b6b);
+  --rvw-cyan: var(--color-accent-2, #00e5ff);
+
+  --rvw-shadow: 0 10px 30px rgba(0, 229, 255, 0.06), 0 2px 10px rgba(255, 27, 107, 0.06);
+
+  --t-fast: 180ms cubic-bezier(0.18, 0.8, 0.2, 1);
+  --t-med: 240ms cubic-bezier(0.18, 0.8, 0.2, 1);
+}
+
+.reviews, .resenas {
+  display: grid;
+  gap: var(--rvw-gap-lg);
+}
+
+/* Header */
+.reviews__header, .resenas__encabezado {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--rvw-gap);
+  flex-wrap: wrap;
+}
+
+.reviews__titles, .resenas__titulos {
+  display: grid;
+  gap: 6px;
+}
+
+.reviews__title, .resenas__titulo {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, var(--rvw-magenta), var(--rvw-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.reviews__subtitle, .resenas__subtitulo {
+  margin: 0;
+  color: var(--rvw-dim);
+  font-size: 14px;
+}
+
+.reviews__actions, .resenas__acciones {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botones */
+.rvw-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid transparent;
+  background: color-mix(in oklab, var(--rvw-bg) 86%, black 14%);
+  color: var(--rvw-text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast), background-color var(--t-fast);
+}
+.rvw-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(0, 229, 255, 0.2), 0 4px 12px rgba(255, 27, 107, 0.18);
+}
+.rvw-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--rvw-cyan) 40%, white 10%), 0 0 16px rgba(0, 229, 255, 0.16);
+}
+.rvw-btn--ghost {
+  border: 1px solid var(--rvw-border);
+  background: transparent;
+  color: var(--rvw-text);
+}
+.rvw-btn--primary {
+  background: linear-gradient(135deg, var(--rvw-magenta), var(--rvw-cyan));
+  color: #0b0b0f;
+  border-color: transparent;
+}
+
+/* Filtros */
+.reviews__filters, .resenas__filtros {
+  display: grid;
+  gap: var(--rvw-gap);
+}
+
+.rvw-filter {
+  background: var(--rvw-bg);
+  border: 1px solid var(--rvw-border);
+  border-radius: 12px;
+  box-shadow: var(--rvw-shadow);
+  padding: 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rvw-filter__label {
+  color: var(--rvw-dim);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.rvw-filter__select {
+  color: var(--rvw-text);
+  background: color-mix(in oklab, var(--rvw-bg) 90%, black 10%);
+  border: 1px solid var(--rvw-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+}
+.rvw-filter__select:hover {
+  background: color-mix(in oklab, var(--rvw-bg) 86%, black 14%);
+}
+.rvw-filter__select:focus-visible {
+  border-color: var(--rvw-cyan);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--rvw-cyan) 40%, white 10%), 0 0 16px rgba(0, 229, 255, 0.16);
+  transform: translateY(-1px);
+}

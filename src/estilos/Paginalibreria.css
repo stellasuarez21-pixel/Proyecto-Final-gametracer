@@ -1,0 +1,81 @@
+/* src/styles/LibraryPage.css */
+/* Estilos de la Biblioteca:
+   - Encabezado con acciones
+   - Panel de filtros y formulario
+   - Botones con acento neón consistente
+*/
+
+:root {
+  --lib-gap: 16px;
+  --lib-gap-lg: 20px;
+
+  --lib-bg: var(--color-surface, #13131a);
+  --lib-border: var(--color-border, #1e1e28);
+  --lib-text: var(--color-text, #ededf5);
+  --lib-dim: var(--color-text-dim, #a9a9c1);
+
+  --lib-magenta: var(--color-accent-1, #ff1b6b);
+  --lib-cyan: var(--color-accent-2, #00e5ff);
+
+  --lib-shadow: 0 10px 30px rgba(0, 229, 255, 0.06), 0 2px 10px rgba(255, 27, 107, 0.06);
+
+  --t-fast: 180ms cubic-bezier(0.18, 0.8, 0.2, 1);
+  --t-med: 240ms cubic-bezier(0.18, 0.8, 0.2, 1);
+}
+
+/* Layout general */
+.library, .biblioteca {
+  display: grid;
+  gap: var(--lib-gap-lg);
+}
+
+/* Header */
+.library__header, .biblioteca__encabezado {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--lib-gap);
+  flex-wrap: wrap;
+}
+
+.library__titles, .biblioteca__titulos {
+  display: grid;
+  gap: 6px;
+}
+
+.library__title, .biblioteca__titulo {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, var(--lib-magenta), var(--lib-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.library__subtitle, .biblioteca__subtitulo {
+  margin: 0;
+  color: var(--lib-dim);
+  font-size: 14px;
+}
+
+.library__actions, .biblioteca__acciones {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botones */
+.lib-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid transparent;
+  background: color-mix(in oklab, var(--lib-bg) 86%, black 14%);
+  color: var(--lib-text);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}

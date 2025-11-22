@@ -1,0 +1,274 @@
+
+
+:root {
+  --stats-gap: 16px;
+  --stats-gap-lg: 20px;
+  --stats-radius: 14px;
+  --stats-radius-sm: 10px;
+
+  --stats-bg: var(--color-surface, #13131a);
+  --stats-bg-soft: color-mix(in oklab, var(--color-surface, #13131a) 90%, black 10%);
+  --stats-border: var(--color-border, #1e1e28);
+  --stats-text: var(--color-text, #ededf5);
+  --stats-dim: var(--color-text-dim, #a9a9c1);
+
+  --stats-magenta: var(--color-accent-1, #ff1b6b);
+  --stats-cyan: var(--color-accent-2, #00e5ff);
+  --stats-success: var(--color-success, #00d27a);
+  --stats-error: var(--color-error, #ff4d4f);
+
+  --stats-track: color-mix(in oklab, var(--stats-bg) 80%, black 20%);
+  --stats-shadow: 0 10px 30px rgba(0, 229, 255, 0.06), 0 2px 10px rgba(255, 27, 107, 0.06);
+
+  --t-fast: 180ms cubic-bezier(0.18, 0.8, 0.2, 1);
+  --t-med: 240ms cubic-bezier(0.18, 0.8, 0.2, 1);
+}
+
+/* Contenedor principal */
+.estadisticas {
+  display: grid;
+  gap: var(--stats-gap-lg);
+}
+
+/* Header */
+.estadisticas__encabezado {
+  display: grid;
+  gap: 6px;
+}
+
+.estadisticas__titulo {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, var(--stats-magenta), var(--stats-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.estadisticas__subtitulo {
+  margin: 0;
+  color: var(--stats-dim);
+  font-size: 14px;
+}
+
+/* KPIs (grid de tarjetas) */
+.estad-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--stats-gap-lg);
+}
+
+.estad-tarjeta {
+  background: var(--stats-bg);
+  border: 1px solid var(--stats-border);
+  border-radius: var(--stats-radius);
+  box-shadow: var(--stats-shadow);
+  padding: 14px 16px;
+  display: grid;
+  gap: 6px;
+  transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+}
+
+.estad-tarjeta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 229, 255, 0.12), 0 8px 20px rgba(255, 27, 107, 0.12);
+  border-color: color-mix(in oklab, var(--stats-cyan) 35%, var(--stats-border) 65%);
+}
+
+.estad-tarjeta__etiqueta {
+  color: var(--stats-dim);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.estad-tarjeta__valor {
+  font-family: var(--font-display, inherit);
+  font-weight: 700;
+  font-size: clamp(20px, 3vw, 28px);
+  color: var(--stats-text);
+}
+
+.estad-tarjeta__sub {
+  color: var(--stats-dim);
+  font-size: 14px;
+  margin-left: 4px;
+}
+
+.estad-tarjeta__ayuda {
+  color: var(--stats-dim);
+  font-size: 12px;
+}
+
+.estad-tarjeta__estrellas {
+  font-size: 16px;
+  color: var(--stats-magenta);
+  text-shadow: 0 0 6px rgba(255, 27, 107, 0.25);
+}
+.estad-tarjeta__estrellas--dim {
+  color: color-mix(in oklab, var(--stats-dim) 70%, black 30%);
+}
+
+/* Boards (zona de gráficos) */
+.estad-tableros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--stats-gap-lg);
+}
+
+/* Donut */
+.estad-donut {
+  position: relative;
+  background: var(--stats-bg);
+  border: 1px solid var(--stats-border);
+  border-radius: var(--stats-radius);
+  box-shadow: var(--stats-shadow);
+  padding: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.estad-donut__aro {
+  width: min(220px, 60vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--stats-cyan) 0%, var(--stats-track) 0% 100%);
+  position: relative;
+}
+
+/* “Agujero” del donut */
+.estad-donut__aro::after {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  background: var(--stats-bg);
+  border-radius: 50%;
+  border: 1px solid var(--stats-border);
+}
+
+.estad-donut__centro {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.estad-donut__valor {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--stats-text);
+}
+.estad-donut__etiqueta {
+  font-size: 12px;
+  color: var(--stats-dim);
+}
+
+/* Barras (géneros/plataformas) */
+.estad-barras {
+  background: var(--stats-bg);
+  border: 1px solid var(--stats-border);
+  border-radius: var(--stats-radius);
+  box-shadow: var(--stats-shadow);
+  padding: 14px 16px;
+  display: grid;
+  gap: var(--stats-gap);
+}
+
+.estad-barras__titulo {
+  margin: 0;
+  font-size: 16px;
+  color: var(--stats-text);
+  letter-spacing: 0.02em;
+}
+
+.estad-barras__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.estad-barra {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.estad-barra__etiqueta {
+  color: var(--stats-text);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.estad-barra__pista {
+  width: 160px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--stats-track);
+  border: 1px solid var(--stats-border);
+  overflow: hidden;
+}
+
+.estad-barra__relleno {
+  height: 100%;
+  width: 0%;
+  background-image: linear-gradient(90deg, var(--stats-cyan), var(--stats-magenta));
+  background-size: 200% 100%;
+  animation: estadRellenoMovimiento 6s linear infinite;
+  transition: width var(--t-med);
+}
+.estad-barra__relleno--alt {
+  background-image: linear-gradient(90deg, var(--stats-magenta), var(--stats-cyan));
+}
+
+.estad-barra__valor {
+  min-width: 28px;
+  text-align: right;
+  color: var(--stats-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Estados */
+.state-empty {
+  color: var(--stats-dim);
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: var(--stats-radius-sm);
+  background: color-mix(in oklab, var(--stats-bg) 88%, black 12%);
+  border: 1px solid var(--stats-border);
+}
+
+/* Animaciones */
+@keyframes estadRellenoMovimiento {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Responsividad */
+@media (max-width: 640px) {
+  .estad-barra {
+    grid-template-columns: 1fr 1fr auto;
+  }
+  .estad-barra__pista {
+    width: 100%;
+  }
+}
+
+/* Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .stats-card,
+  .stats-bar__fill {
+    transition: none;
+    animation: none;
+  }
+  .stats-card:hover {
+    transform: none;
+    box-shadow: var(--stats-shadow);
+  }
+}

@@ -1,0 +1,293 @@
+/* src/styles/ResenaList.css */
+/* Estilos “GX-like” para la lista de reseñas:
+   - Cards oscuras con acentos neón
+   - Estrellas visibles, badges de dificultad y recomendado
+   - Acciones Editar/Eliminar con estilos coherentes
+*/
+
+:root {
+  --rv-gap: 12px;
+  --rv-gap-lg: 16px;
+  --rv-radius: 12px;
+  --rv-radius-sm: 10px;
+
+  --rv-bg: var(--color-surface, #13131a);
+  --rv-bg-soft: color-mix(in oklab, var(--color-surface, #13131a) 90%, black 10%);
+  --rv-border: var(--color-border, #1e1e28);
+  --rv-text: var(--color-text, #ededf5);
+  --rv-text-dim: var(--color-text-dim, #a9a9c1);
+
+  --rv-magenta: var(--color-accent-1, #ff1b6b);
+  --rv-cyan: var(--color-accent-2, #00e5ff);
+  --rv-success: var(--color-success, #00d27a);
+  --rv-error: var(--color-error, #ff4d4f);
+
+  --rv-shadow: 0 10px 30px rgba(0, 229, 255, 0.06), 0 2px 10px rgba(255, 27, 107, 0.06);
+
+  --t-fast: 180ms cubic-bezier(0.18, 0.8, 0.2, 1);
+  --t-med: 240ms cubic-bezier(0.18, 0.8, 0.2, 1);
+}
+
+/* Contenedor */
+.resena-list {
+  display: grid;
+  gap: 10px;
+}
+
+/* Meta: conteo de reseñas / estado */
+.resena-list__meta {
+  color: var(--rv-text-dim);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  padding-inline: 2px;
+}
+
+/* Lista de items (grid responsive) */
+.resena-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--rv-gap-lg);
+}
+
+/* Item y card */
+.resena-item {
+  position: relative;
+  animation: rv-fade-in 300ms cubic-bezier(0.18, 0.8, 0.2, 1) both;
+  will-change: transform, box-shadow;
+}
+
+.resena-card {
+  background: var(--rv-bg);
+  border: 1px solid var(--rv-border);
+  border-radius: var(--rv-radius);
+  box-shadow: var(--rv-shadow);
+  padding: 14px 14px 10px;
+  display: grid;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+}
+
+.resena-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 229, 255, 0.12), 0 6px 16px rgba(255, 27, 107, 0.12);
+  border-color: color-mix(in oklab, var(--rv-cyan) 35%, var(--rv-border) 65%);
+}
+
+/* Header de la card */
+.resena-item__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+}
+
+/* Estrellas */
+.rv-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.rv-stars__full {
+  color: var(--rv-magenta);
+  text-shadow: 0 0 6px rgba(255, 27, 107, 0.25);
+}
+
+.rv-stars__empty {
+  color: color-mix(in oklab, var(--rv-text-dim) 70%, black 30%);
+}
+
+.rv-stars__num {
+  color: var(--rv-text-dim);
+  font-size: 12px;
+  margin-left: 2px;
+}
+
+/* Título del juego y horas */
+.resena-item__juego {
+  color: var(--rv-text);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 40%;
+}
+
+.resena-item__hours {
+  margin-left: auto;
+  color: var(--rv-text);
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rv-border);
+  background: color-mix(in oklab, var(--rv-bg) 86%, black 14%);
+}
+
+/* Badges (dificultad / recomendado) */
+.resena-item__badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rv-border);
+  color: var(--rv-text);
+  background: color-mix(in oklab, var(--rv-bg) 88%, black 12%);
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+/* Dificultad */
+.rv-badge--easy {
+  border-color: color-mix(in oklab, var(--rv-success) 40%, var(--rv-border) 60%);
+  background: color-mix(in oklab, var(--rv-success) 12%, var(--rv-bg) 88%);
+}
+.rv-badge--normal {
+  border-color: color-mix(in oklab, var(--rv-cyan) 40%, var(--rv-border) 60%);
+  background: color-mix(in oklab, var(--rv-cyan) 10%, var(--rv-bg) 90%);
+}
+.rv-badge--hard {
+  border-color: color-mix(in oklab, var(--rv-magenta) 45%, var(--rv-border) 55%);
+  background: color-mix(in oklab, var(--rv-magenta) 12%, var(--rv-bg) 88%);
+}
+.rv-badge--unknown {
+  color: var(--rv-text-dim);
+}
+
+/* Recomendaría */
+.rv-badge--yes {
+  border-color: color-mix(in oklab, var(--rv-success) 45%, var(--rv-border) 55%);
+  background: color-mix(in oklab, var(--rv-success) 12%, var(--rv-bg) 88%);
+}
+.rv-badge--no {
+  border-color: color-mix(in oklab, var(--rv-error) 45%, var(--rv-border) 55%);
+  background: color-mix(in oklab, var(--rv-error) 10%, var(--rv-bg) 90%);
+}
+
+/* Texto de reseña */
+.resena-item__text {
+  color: var(--rv-text);
+  line-height: 1.55;
+}
+.resena-item__text--muted {
+  color: var(--rv-text-dim);
+}
+
+/* Footer: fechas y acciones */
+.resena-item__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resena-item__date {
+  color: var(--rv-text);
+  font-size: 12px;
+}
+.resena-item__date--muted {
+  color: var(--rv-text-dim);
+}
+
+/* Acciones */
+.resena-item__actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botones */
+.rv-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid transparent;
+  background: color-mix(in oklab, var(--rv-bg) 86%, black 14%);
+  color: var(--rv-text);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.rv-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 229, 255, 0.12), 0 4px 12px rgba(255, 27, 107, 0.12);
+}
+
+.rv-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--rv-cyan) 40%, white 10%), 0 0 16px rgba(0, 229, 255, 0.16);
+}
+
+.rv-btn--ghost {
+  border-color: var(--rv-border);
+}
+
+.rv-btn--danger {
+  background: linear-gradient(135deg, var(--rv-magenta), var(--rv-error));
+  color: #0b0b0f;
+  border-color: transparent;
+}
+
+.rv-btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Estados (coherentes con otros listados) */
+.state-loading,
+.state-empty,
+.state-error {
+  text-align: center;
+  padding: 24px 12px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--rv-bg) 88%, black 12%);
+  border: 1px solid var(--rv-border);
+}
+
+.state-error {
+  color: var(--rv-error);
+  background: color-mix(in oklab, var(--rv-bg) 80%, var(--rv-error) 6%);
+}
+
+.state-empty,
+.state-loading {
+  color: var(--rv-text-dim);
+}
+
+/* Animaciones */
+@keyframes rv-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .resena-item,
+  .resena-card,
+  .rv-btn {
+    transition: none;
+    animation: none;
+  }
+  .resena-card:hover {
+    transform: none;
+    box-shadow: var(--rv-shadow);
+  }
+}

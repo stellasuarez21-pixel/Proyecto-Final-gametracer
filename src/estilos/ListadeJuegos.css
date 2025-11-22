@@ -1,0 +1,121 @@
+
+
+:root {
+  --gl-gap: 16px;
+  --gl-gap-lg: 20px;
+  --gl-min-card: 220px; /* ancho mínimo de cada tarjeta en la grilla */
+}
+
+/* Contenedor general del listado */
+.juego-list {
+  display: grid;
+  gap: 12px;
+}
+
+/* Meta: muestra el conteo de resultados y estado de actualización */
+.juego-list__meta {
+  color: var(--color-text-dim, #a9a9c1);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  padding-inline: 2px;
+}
+
+/* Grilla responsive de tarjetas */
+.juego-list__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--gl-min-card), 1fr));
+  gap: var(--gl-gap);
+}
+
+@media (min-width: 1024px) {
+  .juego-list__grid {
+    gap: var(--gl-gap-lg);
+  }
+}
+
+/* Cada ítem envuelve a una GameCard */
+.juego-list__item {
+  position: relative;
+  will-change: transform, box-shadow;
+  transition: transform 180ms cubic-bezier(0.18, 0.8, 0.2, 1),
+              box-shadow 200ms cubic-bezier(0.18, 0.8, 0.2, 1);
+  /* animación de aparición */
+  animation: gl-fade-in 320ms cubic-bezier(0.18, 0.8, 0.2, 1) both;
+}
+
+.juego-list__item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 229, 255, 0.06), 0 2px 10px rgba(255, 27, 107, 0.06);
+}
+
+/* Pequeña “base” luminosa debajo al hacer hover (GX-like sutil) */
+.juego-list__item::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -6px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-accent-1, #ff1b6b), var(--color-accent-2, #00e5ff));
+  opacity: 0;
+  filter: blur(4px);
+  transition: opacity 220ms cubic-bezier(0.18, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.juego-list__item:hover::after {
+  opacity: 0.6;
+}
+
+/* Estados (reutiliza colores de App.css; aquí ajustamos layout) */
+.state-loading,
+.state-empty,
+.state-error {
+  text-align: center;
+  padding: 24px 12px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-surface, #13131a) 88%, black 12%);
+  border: 1px solid var(--color-border, #1e1e28);
+}
+
+.state-error {
+  color: var(--color-error, #ff4d4f);
+  background: color-mix(in oklab, var(--color-surface, #13131a) 80%, #ff4d4f 3%);
+}
+
+.state-loading {
+  color: var(--color-text-dim, #a9a9c1);
+}
+
+.state-empty {
+  color: var(--color-text-dim, #a9a9c1);
+}
+
+/* Animaciones */
+@keyframes gl-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduce Motion: respeta preferencias del usuario */
+@media (prefers-reduced-motion: reduce) {
+  .juego-list__item {
+    animation: none;
+    transition: none;
+  }
+  .juego-list__item:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
